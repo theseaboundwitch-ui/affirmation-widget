@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aesthetic Affirmations (Solid Shadows + Smooth Transitions)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Almendra+Display:wght@400;700&family=VT323&family=Manufacturing+Consent&family=Underdog&family=Berkshire+Swash&family=New+Rocker&family=Agbalumo&family=Nova+Cut&family=IBM+Plex+Mono&family=Shrikhand&family=Grenze+Gotisch&family=Tsukimi+Rounded&family=Aladin&family=Rye&family=UnifrakturMaguntia&family=Major+Mono+Display&family=Smythe&family=Rubik+Iso&family=Metal+Mania&family=Londrina+Sketch&family=Pacifico&family=Cherry+Bomb+One&family=Walter+Turncoat&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  background: transparent;
+}
+
+.box {
+  width: 520px;
+  height: 170px;
+  border-radius: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  border: 5px solid transparent;
+  opacity: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: opacity 1s ease, background 1s ease, border-color 1s ease;
+}
+
+#affirmationText {
+  display: inline-block;
+  width: 100%;
+  max-height: calc(180px - 40px);
+  color: white;
+  font-size: 35px;
+  line-height: 1.1em;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  /* solid shadow (will be updated dynamically) */
+  text-shadow: 3px 3px 0 #ffffff;
+  opacity: 0;
+  transition: opacity 1s ease, font-size 1s ease, text-shadow 1s ease;
+}
+
+/* Almendra tuned smaller */
+.almendra {
+  font-family: 'Almendra Display', serif !important;
+  font-weight: 900;
+  font-size: 30px !important;
+  line-height: 1.1em;
+  letter-spacing: 0px;
+  text-shadow: 3px 3px 0 #667755 !important;
+}
+</style>
+</head>
+<body>
+<div class="box" id="affirmationBox">
+  <span id="affirmationText"></span>
+</div>
+
+<script>
+const affirmations = [
+"i am blooming even in the dark",
+"my energy shifts worlds quietly",
+"i turn rust into gold with time",
+"my softness is a form of power",
+"i trust my intuition fully",
+"i am a magnet for positive energy",
+"every breath grounds me deeper",
+"my creativity flows endlessly",
+"i embrace change with grace",
+"my body is a temple of strength",
+"i deserve joy in abundance",
+"i honor my dreams daily",
+"i radiate peace and calm",
+"my voice carries magic",
+"i attract love and kindness",
+"i am aligned with my purpose",
+"every day i grow wiser",
+"i release what no longer serves me",
+"i am resilient and brave",
+"my heart is open and full",
+"i nurture my soul with care",
+"i am grateful for today",
+"i shine in my own way",
+"i trust the timing of life",
+"my mind is clear and focused",
+"i am connected to the universe",
+"i radiate confidence and courage",
+"i honor my feelings",
+"i am worthy of abundance",
+"i am calm amidst chaos",
+"i see beauty everywhere",
+"i am a creator of my reality",
+"i forgive myself and others",
+"i breathe in peace, exhale stress",
+"i am learning and evolving",
+"i am enough as i am",
+"i attract positive experiences",
+"i move through life with ease",
+"i embrace my uniqueness",
+"i release fear and embrace love",
+"my intuition guides me",
+"i am powerful and capable",
+"i welcome joy and laughter",
+"i am present in this moment",
+"i trust myself completely",
+"i am in harmony with my surroundings",
+"i radiate love and compassion",
+"i am open to new opportunities",
+"i am free from limiting beliefs",
+"i am a beacon of light",
+"i honor my body and mind",
+"i am grateful for every experience",
+"i am patient with my journey",
+"i am aligned with abundance",
+"i trust the flow of life",
+"i release negativity easily",
+"i am surrounded by love",
+"i embrace growth and change",
+"i shine bright in the darkness",
+"i am creative and inspired",
+"i am worthy of happiness",
+"i celebrate my achievements",
+"i radiate calm and clarity",
+"i attract harmony into my life",
+"i am grounded and centered",
+"i am at peace with myself",
+"i listen to my inner wisdom",
+"i am confident in my choices",
+"i embrace my inner power",
+"i let go of what I cannot control",
+"i am gentle with myself",
+"i trust in my path",
+"i radiate positivity",
+"i honor my dreams and passions",
+"i am aligned with my higher self",
+"i release doubt and fear",
+"i am resilient in all circumstances",
+"i am filled with light and love",
+"i am proud of who I am",
+"i attract opportunities effortlessly",
+"i am grateful for abundance",
+"i nurture my mind, body, and spirit",
+"i am patient with my growth",
+"i am capable of amazing things",
+"i trust in the universe",
+"i am a magnet for miracles",
+"i honor my boundaries",
+"i am calm, centered, and focused",
+"i radiate love and kindness",
+"i embrace my inner wisdom",
+"i am free to be myself",
+"i am a creator of positive change",
+"i trust my instincts",
+"i am powerful beyond measure",
+"i embrace joy and happiness",
+"i am connected to all that is",
+"i am worthy of love and respect",
+"i release stress and tension",
+"i am confident in my abilities",
+"i attract success and prosperity",
+"i am open to inspiration",
+"i am grateful for the present moment",
+"i am filled with peace and serenity",
+"i shine with authenticity",
+"i am resilient, strong, and brave",
+"i welcome love and light",
+"i am creative and imaginative",
+"i embrace life fully",
+"i trust my inner voice",
+"i am a force for good",
+"i am surrounded by positive energy",
+"i am at peace with the past",
+"i am open to abundance",
+"i nurture my soul with love",
+"i radiate warmth and compassion",
+"i am confident and fearless",
+"i release fear and doubt",
+"i am a magnet for positivity",
+"i honor my unique journey",
+"i am grateful for every blessing",
+"i trust myself fully",
+"i embrace my inner strength",
+"i am worthy of my desires",
+"i am calm and centered",
+"i am a source of inspiration",
+"i attract happiness and joy",
+"i am free from worry and stress",
+"i am aligned with love and light",
+"i radiate calm and strength",
+"i am proud of my achievements",
+"i am open to new experiences",
+"i trust the process of life",
+"i am filled with gratitude",
+"i am creative and resourceful",
+"i am a light in the world",
+"i am confident and empowered",
+"i release what no longer serves me",
+"i am patient and persistent",
+"i am worthy of peace and harmony",
+"i am grounded and focused",
+"i radiate positivity and joy",
+"i embrace my inner wisdom",
+"i am capable of anything",
+"i am free and liberated",
+"i attract love and friendship",
+"i honor my heart and mind",
+"i am calm, strong, and resilient",
+"i am a magnet for inspiration",
+"i am open to miracles",
+"i trust my path and purpose",
+"i am surrounded by abundance",
+"i am confident in my growth",
+"i release negativity and embrace love",
+"i am aligned with my higher purpose",
+"i radiate beauty and light",
+"i am patient and understanding",
+"i am worthy of joy and freedom",
+"i embrace change and growth",
+"i am creative, bold, and fearless",
+"i attract prosperity and abundance",
+"i am a channel for positive energy",
+"i honor my soul and spirit",
+"i am filled with gratitude and love",
+"i am strong, capable, and powerful",
+"i radiate confidence and clarity",
+"i am free from fear and limitation",
+"i trust in my own abilities",
+"i am open to love and joy",
+"i embrace my uniqueness",
+"i am surrounded by positivity",
+"i am patient with myself and others",
+"i am worthy of happiness and success",
+"i release doubt and embrace trust",
+"i am grounded, focused, and centered",
+"i radiate warmth and kindness",
+"i am confident in my journey",
+"i attract opportunities with ease",
+"i am aligned with the universe",
+"i am grateful for the lessons",
+"i shine brightly with authenticity",
+"i embrace life with courage",
+"i am resilient and unwavering",
+"i am open to growth and transformation",
+"i trust the magic within me",
+"i am a magnet for positivity and love",
+"i release what no longer serves me",
+"i am calm, collected, and focused",
+"i embrace my power and purpose",
+"i am creative and inspired",
+"i radiate joy and light",
+"i am patient, persistent, and strong",
+"i am worthy of love, respect, and abundance",
+"i trust in myself and my abilities",
+"i am aligned with my heart's desires",
+"i am grateful for every moment",
+"i shine with courage and confidence",
+"i embrace my inner strength and wisdom",
+"i am surrounded by love and positivity",
+"i release fear and embrace joy",
+"i am creative, bold, and confident",
+"i radiate peace, love, and harmony",
+"i am patient, calm, and centered",
+"i trust the flow of life",
+"i am worthy of everything i dream of",
+"i embrace abundance and prosperity",
+"i am open to love, light, and joy",
+"i am resilient, capable, and strong",
+"i shine with creativity and inspiration",
+"i radiate kindness, warmth, and compassion",
+"i am grounded, focused, and present",
+"i am confident, courageous, and bold",
+"i attract positive energy effortlessly",
+"i honor my path and journey",
+"i am aligned with my higher self",
+"i am open, receptive, and ready",
+"i embrace change with grace and ease",
+"i am strong, empowered, and capable",
+"i radiate love, joy, and gratitude",
+"i trust myself and the universe",
+"i am calm, peaceful, and serene",
+"i am worthy of all my desires",
+"i am creative, unique, and inspired",
+"i shine with confidence and authenticity",
+"i am patient and understanding",
+"i am aligned with positivity and growth",
+"i embrace my inner light and power",
+"i am resilient, brave, and strong",
+"i radiate happiness and love",
+"i am grounded and balanced",
+"i am confident in my choices",
+"i trust the journey and timing",
+"i am worthy of abundance and success",
+"i am open to miracles and blessings",
+"i am a beacon of light and hope",
+"i embrace life with joy and courage",
+"i radiate energy, passion, and love",
+"i am aligned with my dreams and purpose",
+"i am calm, centered, and at peace",
+"i am confident, powerful, and creative",
+"i release negativity and welcome joy",
+"i am surrounded by abundance and love",
+"i shine with authenticity and confidence",
+"i embrace my potential fully",
+"i am strong, resilient, and capable",
+"i radiate peace, light, and positivity",
+"i am grounded, present, and aligned",
+"i trust my intuition and inner guidance",
+"i am open to love, growth, and opportunity",
+"i am creative, inspired, and fearless",
+"i embrace change and transformation",
+"i am confident, radiant, and empowered",
+"i radiate kindness, warmth, and positivity",
+"i am worthy of love, joy, and happiness",
+"i shine with courage, creativity, and grace",
+"i am patient, calm, and centered",
+"i am aligned with the universe's flow",
+"i embrace abundance, prosperity, and joy",
+"i am strong, confident, and resilient",
+"i radiate light, hope, and positivity",
+"i am grounded, balanced, and at peace",
+"i trust the journey, my path, and myself",
+"i am open to miracles, blessings, and growth",
+"i shine with authenticity, confidence, and joy",
+"i embrace life fully, creatively, and fearlessly",
+"i am worthy of all the good things",
+"i am patient, calm, and aligned",
+"i radiate love, kindness, and abundance",
+"i am confident, strong, and empowered",
+"i trust myself and the universe fully",
+"i am aligned with my dreams and purpose",
+"i embrace growth, change, and possibility",
+"i shine with creativity, courage, and joy",
+"i am resilient, grounded, and centered",
+"i am open to love, happiness, and abundance",
+"i radiate positivity, light, and hope",
+"i am strong, confident, and capable",
+"i embrace my journey with courage",
+"i am patient, kind, and understanding",
+"i shine with authenticity, love, and light",
+"i am aligned with my higher self",
+"i trust in life, myself, and the universe",
+"i am worthy of all my dreams coming true",
+"i radiate peace, joy, and positivity",
+"i am grounded, balanced, and centered",
+"i embrace abundance, love, and happiness",
+"i am strong, resilient, and capable",
+"i shine with courage, creativity, and inspiration",
+"i am confident, empowered, and aligned",
+"i trust my path, timing, and intuition",
+"i am open to miracles, blessings, and joy",
+"i am radiant, positive, and joyful",
+"i embrace life fully, creatively, and bravely",
+"i am patient, calm, and serene",
+"i shine with authenticity, confidence, and grace",
+"i am aligned with abundance, love, and light",
+"i trust the journey, my abilities, and the universe",
+"i am worthy of happiness, love, and success",
+"i radiate strength, creativity, and positivity",
+"i am grounded, focused, and at peace",
+"i embrace change, growth, and opportunity",
+"i am confident, courageous, and empowered",
+"i shine with joy, light, and authenticity",
+"i am patient, resilient, and centered",
+"i am open to abundance, love, and happiness",
+"i radiate positivity, strength, and courage",
+"i am strong, aligned, and confident",
+"i embrace life with joy, courage, and love",
+"i am patient, calm, and grounded",
+"i shine with creativity, confidence, and positivity",
+"i am aligned with my highest self",
+"i trust my path, timing, and the universe",
+"i am worthy of all good things",
+"i radiate love, joy, and abundance",
+"i am grounded, centered, and calm",
+"i embrace growth, courage, and creativity",
+"i am confident, empowered, and positive",
+"i shine with light, hope, and authenticity",
+"i am patient, resilient, and strong",
+"i am open to love, abundance, and joy",
+"i radiate positivity, creativity, and strength",
+"i am strong, grounded, and aligned",
+"i embrace life fully, fearlessly, and joyfully",
+"i am patient, calm, and confident",
+"i shine with authenticity, creativity, and courage",
+"i am aligned with abundance, love, and joy",
+"i trust in my abilities, intuition, and the universe",
+"i am worthy of happiness, love, and success"
+];
+
+const aesthetics = [
+  { font:'Almendra Display', bg:'linear-gradient(to right, #667755, #a1865f, #d4b94c)', border:'#667755' },
+  { font:'VT323', bg:'linear-gradient(to right, #27ba5f,#1d86a1)', border:'#1d86a1' },
+  { font:'Manufacturing Consent', bg:'linear-gradient(to right, #000000,#8b0000)', border:'#8b0000' },
+  { font:'Underdog', bg:'linear-gradient(to right, #50a7c7,#674dc9,#3784ab)', border:'#674dc9' },
+  { font:'Berkshire Swash', bg:'linear-gradient(to right, #42275a,#734b6d)', border:'#734b6d' },
+  { font:'New Rocker', bg:'linear-gradient(to right, #000000,#434343)', border:'#434343' },
+  { font:'Agbalumo', bg:'linear-gradient(to right, #c21500,#ffc500)', border:'#c21500' },
+  { font:'Nova Cut', bg:'linear-gradient(to right, #20002c,#cbb4d4)', border:'#20002c' },
+  { font:'IBM Plex Mono', bg:'linear-gradient(to right, #373B44,#4286f4)', border:'#373B44' },
+  { font:'Shrikhand', bg:'linear-gradient(to right, #23074d,#cc5333)', border:'#23074d' },
+  { font:'Grenze Gotisch', bg:'linear-gradient(to right, #2C3E50,#4CA1AF)', border:'#2C3E50' },
+  { font:'Tsukimi Rounded', bg:'linear-gradient(to right, #FF512F,#DD2476)', border:'#FF512F' },
+  { font:'Aladin', bg:'linear-gradient(to right, #00b09b,#96c93d)', border:'#00b09b' },
+  { font:'Rye', bg:'linear-gradient(to right, #7b4397,#dc2430)', border:'#7b4397' },
+  { font:'UnifrakturMaguntia', bg:'linear-gradient(to right, #355C7D,#6C5B7B,#C06C84)', border:'#355C7D' },
+  { font:'Smythe', bg:'linear-gradient(to right, #8360c3,#2ebf91)', border:'#8360c3' },
+  { font:'Rubik Iso', bg:'linear-gradient(to right, #000046,#1CB5E0)', border:'#000046' },
+  { font:'Metal Mania', bg:'linear-gradient(to right, #3C3B3F,#605C3C)', border:'#3C3B3F' },
+  { font:'Pacifico', bg:'linear-gradient(to right, #b8e9d4,#f4985a,#12243f)', border:'#12243f' },
+  { font:'Cherry Bomb One', bg:'linear-gradient(to right, #8E0E00,#a6446e,#9354b8)', border:'#8E0E00' },
+  { font:'Walter Turncoat', bg:'linear-gradient(to right, #3E5151,#DECBA4)', border:'#3E5151' }
+];
+
+let current = 0;
+const boxEl = document.getElementById('affirmationBox');
+const textEl = document.getElementById('affirmationText');
+
+function showNext() {
+  const a = aesthetics[current % aesthetics.length];
+  const affirm = affirmations[current % affirmations.length];
+
+  textEl.innerText = affirm;
+  textEl.style.fontFamily = `${a.font}, serif`;
+
+  // solid text shadow same color as border
+  textEl.style.textShadow = `4px 4px 0 ${a.border}`;
+
+  boxEl.style.background = a.bg;
+  boxEl.style.border = `4px solid ${a.border}`;
+
+  if (a.font === 'Almendra Display') {
+    textEl.classList.add('almendra');
+  } else {
+    textEl.classList.remove('almendra');
+  }
+
+  boxEl.style.opacity = 1;
+  textEl.style.opacity = 1;
+
+  setTimeout(() => {
+    boxEl.style.opacity = 0;
+    textEl.style.opacity = 0;
+  }, 9000);
+
+  current++;
+}
+
+showNext();
+setInterval(showNext, 10000);
+</script>
+</body>
+</html>
